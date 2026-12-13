@@ -1,10 +1,15 @@
 class Transaction:
-    def __init__(self, transaction_type, amount, usual_amount, frequency, usual_frequency):
+    def __init__(self, transaction_type, amount, usual_amount, frequency, usual_frequency, extra_details=None):
+
+        #shared transaction info
         self.transaction_type = transaction_type
         self.amount = amount 
         self.usual_amount = usual_amount 
         self.frequency = frequency
         self.usual_frequency = usual_frequency
+
+        #extra transaction info 
+        self.extra_details = extra_details or {}
 
     def calculate_difference(self):
         difference = self.amount - self.usual_amount
@@ -18,12 +23,19 @@ class Transaction:
 
 #testing transaction class
 
-transaction1 = Transaction("Purchase", 200, 75, 8, 2) #$200 purchase usual $75, 8 purchases usual 2
-print("Transaction Type:", transaction1.transaction_type)
-print("Transaction Amount: $", transaction1.amount)
-print("Usual Amount: $", transaction1.usual_amount)
-print("Amount Difference: $", transaction1.calculate_difference())
+purchase = Transaction("Purchase", 500, 100, 5, 2, {"merchant": "Electronic Store"})
 
-print("Current Frequecy:", transaction1.frequency)
-print("Usual Frequency:", transaction1.usual_frequency)
-print("Frequency Difference:", transaction1.calculate_frequency_difference())
+transfer = Transaction("Money Sent", 300, 100, 4, 2, {"recipient": "Jane Doe", "new_recipient": True})
+
+print("Transaction 1")
+print("Type:", purchase.transaction_type)
+print("Amount: $", purchase.amount)
+print("Merchant:", purchase.extra_details["merchant"])
+
+print () # empty line 
+
+print("Tansaction 2")
+print("Type:", transfer.transaction_type)
+print("Amount: $", transfer.amount)
+print("Recipient:", transfer.extra_details["recipient"])
+print("New Recipient:", transfer.extra_details["new_recipient"])
