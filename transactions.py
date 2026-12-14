@@ -19,35 +19,33 @@ class Transaction:
     #caclulate diffrence between current and usual frequency 
     def calculate_frequency_difference(self):
         difference = self.frequency - self.usual_frequency 
-
         return difference
+    
+    #Display menue -> choosing between 4 transaction types 
+    def display_menue():
+        print("Welcome! Select a transaction type to analyze")
+        print("1. Money Received")
+        print("2. Money Sent")
+        print("Purchases")
+        print("Withdrawals")
 
-#list to store transactions history b/c banks analyze more than one transation and need transaction history 
-transaction_history = []
+        choice = input("Enter your selection (1-4): ")
+        return choice
 
-#TESTNG transaction class
-recived = Transaction("Money Recived", 500, 250, 3, 2, {"sender": "John Doe"})
+    #Validaing user input -> no word, or number other than 1-4
+    def get_transaction_type():
+        while True: #until a VALID selection is entered
+            choice = display_menue()
 
-sent = Transaction("Money Sent", 300, 100, 4, 2, {"recipient": "Jane Doe", "new_recipient": True})
+            if choice == "1":
+                return "Money Recived"
+            elif choice == "2":
+                return "Money Sent"
+            elif choice == "3":
+                return "Purchases"
+            elif choice == "4":
+                return "Withdrawals"
+            else:
+                print("Invalid selection. Choose 1-4")
 
-purchase = Transaction("Purchase", 500, 100, 5, 2, {"merchant": "Electronic Store"})
-
-withdrawal = Transaction("Withdrawal", 400, 100, 3, 1, {"location": "New York"})
-
-#add all transactions to a list
-transaction_history.append(recived)
-transaction_history.append(sent)
-transaction_history.append(purchase)
-transaction_history.append(withdrawal)
-
-print("Financial Transaction History")
-for transaction in transaction_history:
-    print("--------------------------")
-    print("Transaction Type:", transaction.transaction_type)
-    print(f"Amount: ${transaction.amount}")
-    print(f"Usual Amount: ${transaction.usual_amount}")
-    print(f"Amount Diffrence: ${transaction.calculate_difference()}")
-    print("Current Frequency:", transaction.frequency)
-    print("Usual Frequency:", transaction.usual_frequency)
-    print("Frquency Difference:", transaction.calculate_frequency_difference())
-    print("Additional Details:", transaction.extra_details)
+    
