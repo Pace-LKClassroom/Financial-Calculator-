@@ -11,10 +11,12 @@ class Transaction:
         #extra transaction info 
         self.extra_details = extra_details or {}
 
+    #caclulate diffrence between current and usual amount
     def calculate_difference(self):
         difference = self.amount - self.usual_amount
         return difference 
 
+    #caclulate diffrence between current and usual frequency 
     def calculate_frequency_difference(self):
         difference = self.frequency - self.usual_frequency 
 
@@ -30,13 +32,13 @@ sent = Transaction("Money Sent", 300, 100, 4, 2, {"recipient": "Jane Doe", "new_
 
 purchase = Transaction("Purchase", 500, 100, 5, 2, {"merchant": "Electronic Store"})
 
-withdrawl = Transaction("Withdrawal", 400, 100, 3, 1, {"location": "New York"})
+withdrawal = Transaction("Withdrawal", 400, 100, 3, 1, {"location": "New York"})
 
 #add all transactions to a list
 transaction_history.append(recived)
 transaction_history.append(sent)
 transaction_history.append(purchase)
-transaction_history.append(withdrawl)
+transaction_history.append(withdrawal)
 
 print("Financial Transaction History")
 for transaction in transaction_history:
@@ -45,4 +47,7 @@ for transaction in transaction_history:
     print(f"Amount: ${transaction.amount}")
     print(f"Usual Amount: ${transaction.usual_amount}")
     print(f"Amount Diffrence: ${transaction.calculate_difference()}")
+    print("Current Frequency:", transaction.frequency)
+    print("Usual Frequency:", transaction.usual_frequency)
+    print("Frquency Difference:", transaction.calculate_frequency_difference())
     print("Additional Details:", transaction.extra_details)
