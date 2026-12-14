@@ -55,10 +55,49 @@ def get_transaction_type():
 def collect_transaction_info():
     print("\nEnter Transaction Information")
 
-    amount = float(input("Transaction amount $"))
-    usual_amount = float(input("Usual transaction amount: $"))
-    frequency = int(input("Transactions this week: "))
-    usual_frequency = int(input("Usual transactions per week: "))
+    #validating transaction amount (nothing less than zero or a word)
+    while True:
+        try:
+            amount = float(input("Transaction amount $"))
+            if amount <= 0:
+                print("Ammount must be grater than zero")
+            else:
+                break
+        except ValueError:
+            print("Invalid input. Enter a number")
+
+    #validating transaction usual amoint (can't be a neg number)
+    while True:
+        try:
+            usual_amount = float(input("Usual transaction amount: $"))
+            if usual_amount < 0:
+                print("Amount can't be a negative")
+            else:
+                break
+        except ValueError:
+            print("Invalid input. Enter a number")    
+
+    #same validations for frequency, can't be a word, or less than zero
+    while True:
+        try:
+            frequency = int(input("Transactions this week: "))
+            if frequency < 0:
+                print("Frequency can't be negative")
+            else:
+                break
+        except ValueError:
+            print("Invalid input. Enter a number") 
+
+    while True:
+        try:
+            usual_frequency = int(input("Usual transactions per week: "))
+            if usual_frequency < 0:
+                print("Frequency can't be negative")
+            else:
+                break
+        except ValueError:
+            print("Invalid input. Enter a number")
+
 
     return amount, usual_amount, frequency, usual_frequency
 
