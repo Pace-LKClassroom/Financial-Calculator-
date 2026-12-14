@@ -20,22 +20,29 @@ class Transaction:
 
         return difference
 
+#list to store transactions history b/c banks analyze more than one transation and need transaction history 
+transaction_history = []
 
-#testing transaction class
+#TESTNG transaction class
+recived = Transaction("Money Recived", 500, 250, 3, 2, {"sender": "John Doe"})
+
+sent = Transaction("Money Sent", 300, 100, 4, 2, {"recipient": "Jane Doe", "new_recipient": True})
 
 purchase = Transaction("Purchase", 500, 100, 5, 2, {"merchant": "Electronic Store"})
 
-transfer = Transaction("Money Sent", 300, 100, 4, 2, {"recipient": "Jane Doe", "new_recipient": True})
+withdrawl = Transaction("Withdrawal", 400, 100, 3, 1, {"location": "New York"})
 
-print("Transaction 1")
-print("Type:", purchase.transaction_type)
-print("Amount: $", purchase.amount)
-print("Merchant:", purchase.extra_details["merchant"])
+#add all transactions to a list
+transaction_history.append(recived)
+transaction_history.append(sent)
+transaction_history.append(purchase)
+transaction_history.append(withdrawl)
 
-print () # empty line 
-
-print("Tansaction 2")
-print("Type:", transfer.transaction_type)
-print("Amount: $", transfer.amount)
-print("Recipient:", transfer.extra_details["recipient"])
-print("New Recipient:", transfer.extra_details["new_recipient"])
+print("Financial Transaction History")
+for transaction in transaction_history:
+    print("--------------------------")
+    print("Transaction Type:", transaction.transaction_type)
+    print(f"Amount: ${transaction.amount}")
+    print(f"Usual Amount: ${transaction.usual_amount}")
+    print(f"Amount Diffrence: ${transaction.calculate_difference()}")
+    print("Additional Details:", transaction.extra_details)
