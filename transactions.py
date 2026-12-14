@@ -1,4 +1,6 @@
 class Transaction:
+    
+#Manual
     def __init__(self, transaction_type, amount, usual_amount, frequency, usual_frequency, extra_details=None):
 
         #shared transaction info
@@ -31,8 +33,9 @@ def display_menue():
     print("2. Money Sent")
     print("3. Purchases")
     print("4. Withdrawals")
+    print("5. Back to Main Menu")
 
-    choice = input("Enter your selection (1-4): ")
+    choice = input("Enter your selection (1-5): ")
     return choice
 
 #Validaing user input -> no word, or number other than 1-4
@@ -41,15 +44,17 @@ def get_transaction_type():
         choice = display_menue()
 
         if choice == "1":
-            return "Money Recived"
+            return "Money Received"
         elif choice == "2":
             return "Money Sent"
         elif choice == "3":
             return "Purchases"
         elif choice == "4":
             return "Withdrawals"
+        elif choice == "5":
+            return None
         else:
-            print("Invalid selection. Choose 1-4")
+            print("Invalid selection. Choose 1-5")
 
 #collecting info EVERY transaction needs
 def collect_transaction_info():
@@ -66,7 +71,7 @@ def collect_transaction_info():
         except ValueError:
             print("Invalid input. Enter a number")
 
-    #validating transaction usual amoint (can't be a neg number)
+    #validating transaction usual amount (can't be a neg number)
     while True:
         try:
             usual_amount = float(input("Usual transaction amount: $"))
@@ -102,32 +107,53 @@ def collect_transaction_info():
     return amount, usual_amount, frequency, usual_frequency
 
 #collect extra transaction info making it more realistic 
+def ask_recognition(question):
+    while True:
+        answer = input(question + " (yes/no): ").strip().lower()
+
+        if answer == "yes":
+            return True
+        elif answer == "no":
+            return False
+        else:
+            print("Invalid input. Please enter yes or no.")
+
 def collect_extra_details(transaction_type):
     extra_details = {}
 
-    if transaction_type == "Money Recieved":
+    if transaction_type == "Money Received":
         sender = input("Enter sender's name: ")
-        extra_details["sender"] = sender 
+        extra_details["sender"] = sender
+
+        extra_details["recognized"] = ask_recognition("Do you recognize this sender?")
 
     elif transaction_type == "Money Sent":
         recipient = input("Enter recipient's name: ")
-        new_recipient = input("Is this a new recipient? (yes/no): ")
-
         extra_details["recipient"] = recipient
-        extra_details["new_recipient"] = new_recipient.lower() == "yes" #returns true or false 
+
+        extra_details["recognized"] = ask_recognition("Did you authorize sending money to this recipient?")
+        
 
     elif transaction_type == "Purchases":
         merchant = input("Enter merchant's name: ")
         extra_details["merchant"] = merchant
 
+        extra_details["recognized"] = ask_recognition("Do you recognize this purchase?")
+
     elif transaction_type == "Withdrawals":
         location = input("Enter withdrawal location: ")
         extra_details["location"] = location
+
+        extra_details["recognized"] = ask_recognition("Did you authorize this withdrawal?")
+
     return extra_details
 
 #combining functions so every transaction info + extra details becomes one transaction object 
 def create_transaction():
     transaction_type = get_transaction_type()
+    if transaction_type is None:
+        return None
+    
     amount, usual_amount, frequency, usual_frequency, = collect_transaction_info()
     extra_details = collect_extra_details(transaction_type)
 
@@ -135,11 +161,21 @@ def create_transaction():
     return transaction
 
 #TESING FUNCTIONS 
-new_transaction = create_transaction()
+if __name__ == "__main__":
+    new_transaction = create_transaction()
 
-print("\nType:", new_transaction.transaction_type)
-print(f"Amount: ${new_transaction.amount}")
-print(f"Usual Amount: ${new_transaction.usual_amount}")
-print(f"Amount Difference: ${new_transaction.calculate_difference()}")
-print("Additional Details:", new_transaction.extra_details)
+    if new_transaction is not None:
+        print("\nType:", new_transaction.transaction_type)
+        print(f"Amount: ${new_transaction.amount}")
+        print(f"Usual Amount: ${new_transaction.usual_amount}")
+        print(f"Amount Difference: ${new_transaction.calculate_difference()}")
+        print("Additional Details:", new_transaction.extra_details)
 
+        transaction_history.append(new_transaction)
+        print("Transactions saved:", len(transaction_history))
+
+    else:
+        print("Transaction cancelled.")
+
+    transaction_history.append(new_transaction)
+    print("Transactions saved:", len(transaction_history))
